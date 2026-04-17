@@ -1,0 +1,171 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+  --background-color: #100c5c;
+  --secondary-color: red;
+  --text-color: #111827;
+
+  --font-size-base: 18px;
+  --font-size-large: 22px;
+
+  --border-radius: 10px;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f3f4f6;
+    color: var(--text-color);
+}
+
+.dark-mode {
+    background-color: #1f2937;
+    color: #e5e7eb;
+}
+
+/* header styles */
+.header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.logo{
+    width: 200px;
+    height: auto;
+}
+
+.navbar .nav-list {
+    display: flex;
+    list-style: none;
+    gap: 80px;
+}
+
+.nav-list li a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: var(--font-size-base);
+    font-weight: 400;
+    position: relative;
+    padding-bottom: 5px; 
+    transition: color 0.5s ease;
+}
+
+.nav-list li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--secondary-color);
+    transition: width 0.5s ease;
+}
+
+.nav-list li a:hover::after {
+    width: 100%;
+}
+
+.nav-list li a:hover {
+    color: var(--secondary-color);
+}
+
+.login {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-right: 30px;
+}
+
+.login-btn{
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 700;
+    background-color: transparent;
+    color: grey;
+}
+
+.signup-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 16px;
+    background-color: var(--background-color);
+    color: white;
+}   
+
+.login-btn:hover {
+    color: black;
+}
+
+.signup-btn:hover {
+    background-color: #3b82f6;
+    transform: scale(1.05);
+}
+
+.night-mode, .day-mode {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+}
+
+/* slider styles */
+.slider {
+    margin-top: 30px;
+  position: relative;
+  width: 90%;
+  height: 700px;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.slides img {
+  width: 100%;
+  height: 700px;
+  display: none;
+  object-fit: fill;
+}
+
+.slide.active {
+  display: block;
+}
+
+/* DOTS - SLIDER ICHIDA */
+.dots {
+  position: absolute;
+  bottom: 15px;   /* pastdan joy */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  background: rgba(0,0,0,0.3); /* optional chiroy uchun */
+  padding: 6px 10px;
+  border-radius: 20px;
+}
+
+/* dot style */
+.dot {
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+  background: #bbb;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.dot.active {
+  background: #3b82f6;
+  transform: scale(1.2);
+}
+
+

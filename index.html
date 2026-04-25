@@ -9,11 +9,11 @@
   <body>
     <!-- Header -->
     <header class="header" id="header">
-      <img src="./logo.svg" alt="Logo" class="logo" />
+      <img src="./img/logo.svg" alt="Logo" class="logo" />
       <nav class="navbar">
         <ul class="nav-list">
           <li><a href="#home">Home</a></li>
-          <li><a href="#movies">Popular</a></li>
+          <li><a href="./html/movies.html">Movies</a></li>
           <li><a href="#Favorites">Favorites</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -21,28 +21,46 @@
       <div class="login">
         <button class="login-btn">Login</button>
         <button class="signup-btn">Sign Up</button>
-        <img src="./moon.svg" alt="night mode" class="night-mode">
-        <img src="./sun.svg" alt="day mode" class="day-mode" style="display: none;">
       </div>
     </header>
 
     <!-- slider -->
-     <section class="slider">
-  <div class="slides">
-    <img src="./img1.jpg" class="slide active" />
-    <img src="./img2.jpg" class="slide" />
-    <img src="./img3.jpg" class="slide" />
-    <img src="./img4.jpg" class="slide" />
-  </div>
+    <section class="slider">
+      <div class="slides">
+        <img src="" class="slide active" />
+        <img src="" class="slide" />
+        <img src="" class="slide" />
+        <img src="" class="slide" />
+      </div>
 
-  <!-- dots -->
-  <div class="dots">
-    <span class="dot active" onclick="goToSlide(0)"></span>
-    <span class="dot" onclick="goToSlide(1)"></span>
-    <span class="dot" onclick="goToSlide(2)"></span>
-    <span class="dot" onclick="goToSlide(3)"></span>
-  </div>
-</section>
+      <!-- dots -->
+      <div class="dots">
+        <span class="dot active" onclick="goToSlide(0)"></span>
+        <span class="dot" onclick="goToSlide(1)"></span>
+        <span class="dot" onclick="goToSlide(2)"></span>
+        <span class="dot" onclick="goToSlide(3)"></span>
+      </div>
+    </section>
+
+    <!-- top -->
+     <section class="top">
+      <h2 class="top-title">Top Movies</h2>
+      
+      <div class="top-container">
+        <!-- <div class="top-card">
+          <img src="./img/img1.jpg" alt="Movie 1" class="movie-poster" />
+          <h3 class="movie-title">Movie Title 1</h3>
+          <p class="movie-rating">Rating: 8.5/10</p>
+        </div> -->
+        
+      </div>
+
+    </section>
+
+    <!-- footer -->
+    <footer class="footer">
+      <p>&copy; All rights reserved. Created by Javohirbek Juraev</p>
+    </footer>
 
     <script src="./js/app.js"></script>
   </body>

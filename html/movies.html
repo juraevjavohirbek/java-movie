@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movies Page</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/movies.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header" id="header">
+      <img src="../img/logo.svg" alt="Logo" class="logo" />
+      <nav class="navbar">
+        <ul class="nav-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="./html/movies.html">Movies</a></li>
+          <li><a href="#Favorites">Favorites</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="login">
+        <button class="login-btn">Login</button>
+        <button class="signup-btn">Sign Up</button>
+      </div>
+    </header>
+
+    <!-- sort section -->
+    <section class="movies-container">
+      <h2 class="top-title">Movies</h2>
+      <hr />
+      <div class="movie-sort">
+        <p>Sort by:</p>
+        <ul id="sortList" class="sort">
+          <li data-value="all" selected>All</li>
+          <li data-value="rating">Rating</li>
+          <li data-value="popularity">Popularity</li>
+          <li data-value="release_date">Release Date</li>
+          <li data-value="a-z">A-Z</li>
+        </ul>
+      </div>
+
+      <!-- movies -->
+      <div class="movie-list"></div>
+
+  <!-- PAGINATION -->
+  <div class="pagination"></div>
+    </section>
+
+    <script src="../js/movies.js"></script>
+  </body>
+</html>

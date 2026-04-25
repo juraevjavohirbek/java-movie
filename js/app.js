@@ -60,3 +60,33 @@ setInterval(() => {
   index = (index + 1) % slides.length;
   showSlide(index);
 }, 4000);
+
+const getTop = async(api)=>{
+  const res = await fetch(
+    `https://api.themoviedb.org/3/movie/popular?api_key=${API_KEY}&page=1`,
+  );
+  const data = await res.json();
+  return data.results
+  console.log(data.results);
+}
+
+const fillTop = async()=>{
+  const topMovies = await getTop();
+  const topContainer = document.querySelector(".top-container");
+  topMovies.forEach((movie)=>{
+    if(!movie.vote_average ==0){
+    const card = document.createElement("div");
+    card.classList.add("top-card");
+    card.innerHTML = `
+    <a href="">
+      <img src="https://image.tmdb.org/t/p/w500${movie.poster_path}" class="movie-poster" />
+          <h3 class="movie-title">${movie.title}</h3>
+          <p class="movie-rating">Rating: ${movie.vote_average.toFixed(1)}/10</p>
+    </a>
+    `;
+    topContainer.appendChild(card);}
+  });
+
+}
+
+fillTop();

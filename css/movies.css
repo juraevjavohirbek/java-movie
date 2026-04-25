@@ -1,0 +1,127 @@
+.movies-container {
+    padding: 20px;  
+    width: 80%; 
+    margin: 0 auto;
+}
+
+.top-title {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.movie-sort {
+    display: flex;
+    align-items: center;
+    gap: 100px;
+    margin-top: 20px;
+}
+
+.movie-sort p {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.sort {
+    list-style: none;
+    display: flex;
+    gap: 60px;
+    align-items: center;
+}
+
+.sort li {
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 5px 22px;
+    border-radius: 10px;
+    transition: background-color 0.3s ease;
+    color: rgb(164, 159, 159);
+    font-weight: 600;
+}
+
+.sort li:hover {
+    background-color: rgb(105, 103, 103);
+    color: white;
+}
+
+/* movies */
+.movies-container {
+    padding: 20px;
+    width: 80%;
+    margin: 0 auto;
+}
+
+.movie-list {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 80%;
+}
+
+.movie {
+    display: flex;
+    gap: 20px;
+    padding: 10px;
+    border-radius: 10px;
+    justify-content: flex-start;
+}
+
+.movie h1{
+    align-self: center;
+}
+.movie img {
+    width: 150px;
+    height: 225px;
+    border-radius: 10px;
+}
+
+.movie-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.movie-info h3 {
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.movie-info p {
+    margin: 0;
+    color: rgb(164, 159, 159);
+}
+
+.movie:hover {    
+    cursor: pointer;
+    transform: scale(1.02);
+}
+
+.heart-icon {
+    margin-left: auto;
+    margin-top: 10px;
+     margin-right: 150px;
+    cursor: pointer;
+}
+
+.heart-icon:hover {
+    color: red;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+    gap: 15px;
+}
+
+.pagination button {
+    padding: 7px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: none;
+}
+
+.pagination .active {
+    background: rgb(206, 31, 31);
+    color: white;
+}

@@ -34,11 +34,12 @@ const renderMovies = () => {
 
   const pageMovies = filteredMovies.slice(start, end);
 
-  pageMovies.forEach(movie => {
+  pageMovies.forEach((movie, index) => {
     const div = document.createElement("div");
     div.className = "movie";
 
     div.innerHTML = `
+    <h1>${start + index + 1}</h1>
       <img src="https://image.tmdb.org/t/p/w500${movie.poster_path}">
       <div class="movie-info">
         <h3>${movie.title}</h3>
@@ -109,6 +110,11 @@ const renderPagination = () => {
 const updateUI = () => {
   renderMovies();
   renderPagination();
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
 };
 
 //initialize
@@ -120,3 +126,50 @@ const init = async () => {
 };
 
 init();
+
+//sort movies
+const sortList = document.querySelectorAll("#sortList li");
+
+sortList.forEach(item => {
+  item.addEventListener("click", () => {
+    const type = item.dataset.value;
+
+    sortMovies(type);
+  });
+});
+
+const sortMovies = (type) => {
+  if (type === "all") {
+    filteredMovies = [...allMovies];
+  }
+
+  if (type === "rating") {
+    filteredMovies.sort((a, b) => b.vote_average - a.vote_average);
+  }
+
+  if (type === "popularity") {
+    filteredMovies.sort((a, b) => b.popularity - a.popularity);
+  }
+
+  if (type === "release_date") {
+    filteredMovies.sort((a, b) =>
+      new Date(b.release_date) - new Date(a.release_date)
+    );
+  }
+
+  if (type === "a-z") {
+    filteredMovies.sort((a, b) =>
+      a.title.localeCompare(b.title)
+    );
+  }
+
+  currentPage = 1;
+  updateUI();
+};
+
+sortList.forEach(item => {
+  item.addEventListener("click", () => {
+    sortList.forEach(i => i.classList.remove("active"));
+    item.classList.add("active");
+  });
+});

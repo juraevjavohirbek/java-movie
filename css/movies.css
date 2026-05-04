@@ -64,6 +64,7 @@
     padding: 10px;
     border-radius: 10px;
     justify-content: flex-start;
+    position: relative;
 }
 
 .movie h1{
@@ -97,13 +98,21 @@
 }
 
 .heart-icon {
-    margin-left: auto;
-    margin-top: 10px;
-     margin-right: 150px;
+    position: absolute;
+    top: 20px;
+    right: 50px;
+
+    font-size: 24px;
     cursor: pointer;
+    color: #ccc;
+    transition: 0.3s;
 }
 
 .heart-icon:hover {
+    color: red;
+}
+
+.heart-icon.active {
     color: red;
 }
 

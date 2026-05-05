@@ -78,7 +78,7 @@ const fillTop = async()=>{
     const card = document.createElement("div");
     card.classList.add("top-card");
     card.innerHTML = `
-    <a href="">
+    <a href="../html/showMovie.html?id=${movie.id}" class="fav-link">
       <img src="https://image.tmdb.org/t/p/w500${movie.poster_path}" class="movie-poster" />
           <h3 class="movie-title">${movie.title}</h3>
           <p class="movie-rating">Rating: ${movie.vote_average.toFixed(1)}/10</p>

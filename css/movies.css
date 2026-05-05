@@ -44,27 +44,21 @@
 }
 
 /* movies */
-.movies-container {
-    padding: 20px;
-    width: 80%;
-    margin: 0 auto;
-}
 
 .movie-list {
     margin-top: 30px;
     display: flex;
     flex-direction: column;
     gap: 20px;
-    width: 80%;
+    width: 100%;
 }
 
-.movie {
+.movie a {
     display: flex;
     gap: 20px;
-    padding: 10px;
-    border-radius: 10px;
-    justify-content: flex-start;
-    position: relative;
+    text-decoration: none;
+    color: inherit;
+    width: 100%;
 }
 
 .movie h1{
@@ -92,15 +86,19 @@
     color: rgb(164, 159, 159);
 }
 
-.movie:hover {    
-    cursor: pointer;
+.movie {
+    position: relative;
+    transition: transform 0.2s ease;
+}
+
+.movie:hover {
     transform: scale(1.02);
 }
 
 .heart-icon {
     position: absolute;
     top: 20px;
-    right: 50px;
+    right: 20px;
 
     font-size: 24px;
     cursor: pointer;

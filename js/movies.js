@@ -39,6 +39,7 @@ const renderMovies = () => {
     div.className = "movie";
 
     div.innerHTML = `
+    <a href="../html/showMovie.html?id=${movie.id}">
     <h1>${start + index + 1}</h1>
       <img src="https://image.tmdb.org/t/p/w500${movie.poster_path}">
       <div class="movie-info">
@@ -48,6 +49,7 @@ const renderMovies = () => {
         <p>Popularity: ${movie.popularity} </p>
         
       </div>
+    </a>
       <i class="fa-regular fa-heart heart-icon"></i>
     `;
 

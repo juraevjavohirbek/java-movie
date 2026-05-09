@@ -11,6 +11,7 @@
 
   --font-size-base: 18px;
   --font-size-large: 22px;
+  --font-size-small: 14px;
 
   --border-radius: 10px;
 }
@@ -32,6 +33,18 @@ body {
   color: white;
 }
 
+/* header styles */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  position: relative;
+}
+
+.logo {
+  width: 180px;
+}
 /* header styles */
 .header {
   display: flex;
@@ -97,6 +110,7 @@ body {
   font-weight: 700;
   background-color: transparent;
   color: grey;
+  text-decoration: none;
 }
 
 .signup-btn {
@@ -107,6 +121,7 @@ body {
   font-size: 16px;
   background-color: var(--background-color);
   color: white;
+  text-decoration: none;
 }
 
 .login-btn:hover {
@@ -118,11 +133,19 @@ body {
   transform: scale(1.05);
 }
 
-.night-mode,
-.day-mode {
-  width: 24px;
-  height: 24px;
+/* MENU ICON */
+.menu-toggle {
+  display: none;
+  font-size: 28px;
   cursor: pointer;
+  color: white;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: white;
 }
 
 /* slider styles */
@@ -237,4 +260,159 @@ body {
   font-size: var(--font-size-base);
 }
 
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
 
+/* Laptop */
+@media (max-width: 1200px) {
+  .navbar .nav-list {
+    gap: 40px;
+  }
+
+  .slides img {
+    height: 600px;
+  }
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+  .header {
+    padding: 15px 20px;
+  }
+
+  .logo {
+    width: 150px;
+  }
+
+  .navbar .nav-list {
+    gap: 40px;
+  }
+
+  .nav-list li a {
+    font-size: 16px;
+  }
+
+  .login {
+    gap: 10px;
+    margin-right: 0;
+  }
+
+  .login-btn,
+  .signup-btn {
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
+  .slider {
+    max-width: 95%;
+  }
+
+  .slides img {
+    height: 500px;
+  }
+
+  .top {
+    margin: 30px 20px;
+  }
+
+  .top-card img {
+    width: 180px;
+    height: 260px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+  .menu-toggle {
+    display: block;
+    z-index: 1001;
+  }
+
+  .navbar {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 110vh;
+    background: rgba(2, 6, 23, 0.98);
+    backdrop-filter: blur(10px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transition: right 0.4s ease;
+    z-index: 1000;
+  }
+
+  .navbar.active {
+    right: 0;
+  }
+
+  .navbar .nav-list {
+    flex-direction: column;
+    gap: 35px;
+    list-style: none;
+    text-align: center;
+  }
+
+  .nav-list li a {
+    font-size: 24px;
+    font-weight: 600;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+
+  .navbar{
+    width: 220px;
+  }
+
+  .nav-list li a {
+    font-size: 20px;
+  }
+
+  .logo {
+    width: 120px;
+  }
+
+  .login {
+    gap: 10px;
+  }
+
+  .login-btn,
+  .signup-btn a{
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+
+  .top {
+    margin: 20px 10px;
+  }
+
+  .top-card img {
+    width: 130px;
+    height: 190px;
+  }
+
+  .top-card h3 {
+    font-size: 13px;
+  }
+
+  .top-card p {
+    font-size: 12px;
+  }
+
+  .dots {
+    bottom: 10px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+  }
+}

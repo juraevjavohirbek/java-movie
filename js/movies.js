@@ -1,5 +1,12 @@
 const API_KEY = "2f55f4a6ee39820f12fae7ff6825fa7e";
 
+const menuToggle = document.getElementById("menuToggle");
+const navbar = document.querySelector(".navbar");
+
+menuToggle.addEventListener("click", () => {
+  navbar.classList.toggle("active");
+});
+
 let allMovies = [];
 let filteredMovies = [];
 
@@ -43,10 +50,11 @@ const renderMovies = () => {
     <h1>${start + index + 1}</h1>
       <img src="https://image.tmdb.org/t/p/w500${movie.poster_path}">
       <div class="movie-info">
-        <h3>${movie.title}</h3>
+        <h3>${movie.title}</h3>        
         <p>Release Date: ${movie.release_date}</p>
         <p>Rating: ${movie.vote_average.toFixed(1)} </p>
         <p>Popularity: ${movie.popularity} </p>
+      
         
       </div>
     </a>

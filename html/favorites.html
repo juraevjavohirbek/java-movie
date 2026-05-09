@@ -6,7 +6,10 @@
     <title>Favorites</title>
     <link rel="stylesheet" href="../css/favorites.css" />
     <link rel="stylesheet" href="../css/style.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
   </head>
   <body>
     <!-- Header -->
@@ -14,15 +17,24 @@
       <img src="../img/logo.svg" alt="Logo" class="logo" />
       <nav class="navbar">
         <ul class="nav-list">
-          <li><a href="../index.html">Home</a></li>
+          <li><a href="../html/home.html">Home</a></li>
           <li><a href="../html/movies.html">Movies</a></li>
           <li><a href="../html/favorites.html">Favorites</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li class="contact"><a href="../html/contact.html">Contact</a></li>
         </ul>
       </nav>
       <div class="login">
-        <button class="login-btn">Login</button>
-        <button class="signup-btn">Sign Up</button>
+        <a class="login-btn" href="../html/login-sighup.html?mode=login">
+          Login
+        </a>
+        <a class="signup-btn" href="../html/login-sighup.html?mode=signup">
+          Sign Up
+        </a>
+      </div>
+
+      <!-- MENU ICON -->
+      <div class="menu-toggle" id="menuToggle">
+        <i class="fa-solid fa-bars"></i>
       </div>
     </header>
 
@@ -30,10 +42,13 @@
     <section class="favorite-container" id="favorites-container">
       <h2 class="favorite-title">Your Favorites</h2>
       <hr />
-      <div class="favorite-list">
-        
-      </div>
+      <div class="favorite-list"></div>
     </section>
+
+    <!-- footer -->
+    <footer class="footer">
+      <p>&copy; All rights reserved. Created by Javohirbek Juraev</p>
+    </footer>
 
     <script type="module" src="../js/favorite.js"></script>
   </body>

@@ -3,8 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>java-movie-website</title>
     <link rel="stylesheet" href="./css/style.css" />
+    <!-- ICON -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <title>java-movie-website</title>
   </head>
   <body>
     <!-- Header -->
@@ -12,15 +17,24 @@
       <img src="./img/logo.svg" alt="Logo" class="logo" />
       <nav class="navbar">
         <ul class="nav-list">
-          <li><a href="#home">Home</a></li>
+          <li><a href="./html/home.html">Home</a></li>
           <li><a href="./html/movies.html">Movies</a></li>
           <li><a href="./html/favorites.html">Favorites</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li class="contact"><a href="./html/contact.html">Contact</a></li>
         </ul>
       </nav>
       <div class="login">
-        <button class="login-btn">Login</button>
-        <button class="signup-btn">Sign Up</button>
+        <a class="login-btn" href="../html/login-sighup.html?mode=login">
+          Login
+        </a>
+        <a class="signup-btn" href="../html/login-sighup.html?mode=signup">
+          Sign Up
+        </a>
+      </div>
+
+      <!-- MENU ICON -->
+      <div class="menu-toggle" id="menuToggle">
+        <i class="fa-solid fa-bars"></i>
       </div>
     </header>
 
@@ -43,18 +57,16 @@
     </section>
 
     <!-- top -->
-     <section class="top">
+    <section class="top">
       <h2 class="top-title">Top Movies</h2>
-      
+
       <div class="top-container">
         <!-- <div class="top-card">
           <img src="./img/img1.jpg" alt="Movie 1" class="movie-poster" />
           <h3 class="movie-title">Movie Title 1</h3>
           <p class="movie-rating">Rating: 8.5/10</p>
         </div> -->
-        
       </div>
-
     </section>
 
     <!-- footer -->

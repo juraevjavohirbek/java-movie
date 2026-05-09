@@ -6,7 +6,10 @@
     <title>Movies Page</title>
     <link rel="stylesheet" href="../css/style.css" />
     <link rel="stylesheet" href="../css/movies.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
   </head>
   <body>
     <!-- Header -->
@@ -15,14 +18,23 @@
       <nav class="navbar">
         <ul class="nav-list">
           <li><a href="../index.html">Home</a></li>
-          <li><a href="./html/movies.html">Movies</a></li>
-          <li><a href="/html/favorites.html">Favorites</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="../html/movies.html">Movies</a></li>
+          <li><a href="../html/favorites.html">Favorites</a></li>
+          <li class="contact"><a href="../html/contact.html">Contact</a></li>
         </ul>
       </nav>
       <div class="login">
-        <button class="login-btn">Login</button>
-        <button class="signup-btn">Sign Up</button>
+        <a class="login-btn" href="../html/login-sighup.html?mode=login">
+          Login
+        </a>
+        <a class="signup-btn" href="../html/login-sighup.html?mode=signup">
+          Sign Up
+        </a>
+      </div>
+
+      <!-- MENU ICON -->
+      <div class="menu-toggle" id="menuToggle">
+        <i class="fa-solid fa-bars"></i>
       </div>
     </header>
 
@@ -43,10 +55,9 @@
 
       <!-- movies -->
       <div class="movie-list"></div>
-      <img src="../img/heart (2).png" alt="Favorite" class="movie-poster">
 
-  <!-- PAGINATION -->
-  <div class="pagination"></div>
+      <!-- PAGINATION -->
+      <div class="pagination"></div>
     </section>
 
     <!-- footer -->

@@ -18,12 +18,12 @@ const renderFavorites = () => {
     <a href="../html/showMovie.html?id=${movie.id}" class="fav-link">
       <div class="img-wrapper">
         <img src="https://image.tmdb.org/t/p/w500${movie.poster_path}">
+        </div>
+        
+        <h3 class="movie-title">${movie.title}</h3>
+        <p class="movie-rating">Rating: ${movie.vote_average.toFixed(1)}</p>
+        </a>
         <i class="fa-solid fa-heart remove-heart"></i>
-      </div>
-
-      <h3 class="movie-title">${movie.title}</h3>
-      <p class="movie-rating">Rating: ${movie.vote_average.toFixed(1)}</p>
-    </a>
     `;
 
     div.querySelector(".remove-heart").addEventListener("click", () => {
@@ -41,3 +41,11 @@ const renderFavorites = () => {
 };
 
 renderFavorites();
+
+// menu toggle
+const menuToggle = document.getElementById("menuToggle");
+const navbar = document.querySelector(".navbar");
+
+menuToggle.addEventListener("click", () => {
+  navbar.classList.toggle("active");
+});

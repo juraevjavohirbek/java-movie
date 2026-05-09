@@ -132,3 +132,246 @@
     background: rgb(206, 31, 31);
     color: white;
 }
+
+/* responsive */
+
+/* Tablet */
+@media (max-width: 992px) {
+
+  .movies-container {
+    width: 95%;
+    padding: 15px;
+  }
+
+  .movie-sort {
+    gap: 40px;
+  }
+
+  .sort {
+    gap: 20px;
+  }
+
+  .movie img {
+    width: 130px;
+    height: 200px;
+  }
+
+  .movie-info h3 {
+    font-size: 1.3rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+  .movies-container {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .top-title {
+    font-size: 1.8rem;
+    text-align: center;
+  }
+
+  
+
+  .movie-sort p {
+    font-size: 1rem;
+  }
+
+  .sort {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .sort li {
+    font-size: 0.95rem;
+    padding: 6px 14px;
+  }
+
+  /* MOVIES */
+  .movie a {
+    gap: 15px;
+    align-items: flex-start;
+  }
+
+  .movie h1 {
+    font-size: 1.2rem;
+  }
+
+  .movie img {
+    width: 110px;
+    height: 170px;
+    flex-shrink: 0;
+  }
+
+  .movie-info {
+    gap: 7px;
+  }
+
+  .movie-info h3 {
+    font-size: 1.1rem;
+  }
+
+  .movie-info p {
+    font-size: 0.9rem;
+  }
+
+  .heart-icon {
+    top: 10px;
+    right: 10px;
+    font-size: 20px;
+  }
+
+  /* PAGINATION */
+  .pagination {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .pagination button {
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+
+  .movies-container {
+    padding: 10px;
+  }
+
+  .top-title {
+    font-size: 1.5rem;
+  }
+
+  .movie {
+    padding: 10px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.03);
+  }
+
+  .movie-sort {
+    gap: 20px;
+  }
+
+  .movie h1 {
+    display: none;
+  }
+
+  .movie img {
+    width: 150px;
+    height: 200px;
+  }
+
+  .movie-info h3 {
+    font-size: 1rem;
+  }
+
+  .movie-info p {
+    font-size: 0.85rem;
+  }
+
+  .heart-icon {
+    top: 15px;
+    right: 15px;
+  }
+
+  .sort {
+    justify-content: center;
+  }
+
+  .sort li {
+    font-size: 0.85rem;
+    padding: 5px 10px;
+  }
+
+  .pagination button {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+}
+
+/* EXTRA SMALL DEVICES - 320px */
+@media (max-width: 320px) {
+
+  .movies-container {
+    padding: 8px;
+  }
+
+  .top-title {
+    font-size: 1.3rem;
+    text-align: center;
+  }
+
+  /* SORT */
+  .movie-sort {
+    gap: 15px;
+  }
+
+  .movie-sort p {
+    font-size: 0.9rem;
+  }
+
+  .sort {
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .sort li {
+    font-size: 0.75rem;
+    padding: 4px 8px;
+  }
+
+  /* MOVIE CARD */
+  .movie {
+    padding: 8px;
+  }
+
+  .movie a {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .movie h1 {
+    display: none;
+  }
+
+  .movie img {
+    width: 130px;
+    height: 190px;
+  }
+
+  .movie-info {
+    gap: 5px;
+  }
+
+  .movie-info h3 {
+    font-size: 0.9rem;
+  }
+
+  .movie-info p {
+    font-size: 0.75rem;
+  }
+
+  .heart-icon {
+    top: 10px;
+    right: 10px;
+    font-size: 18px;
+  }
+
+  /* PAGINATION */
+  .pagination {
+    gap: 5px;
+    margin-top: 30px;
+  }
+
+  .pagination button {
+    padding: 4px 7px;
+    font-size: 11px;
+  }
+}

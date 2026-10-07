@@ -17,17 +17,18 @@
       <img src="./img/logo.svg" alt="Logo" class="logo" />
       <nav class="navbar">
         <ul class="nav-list">
-          <li><a href="./html/home.html">Home</a></li>
+          <li><a href="./index.html">Home</a></li>
           <li><a href="./html/movies.html">Movies</a></li>
           <li><a href="./html/favorites.html">Favorites</a></li>
           <li class="contact"><a href="./html/contact.html">Contact</a></li>
         </ul>
       </nav>
       <div class="login">
-        <a class="login-btn" href="../html/login-sighup.html?mode=login">
+        <a class="login-btn" href="./html/login-sighup.html?mode=login">
+          <i class="fa-regular fa-user"></i>
           Login
         </a>
-        <a class="signup-btn" href="../html/login-sighup.html?mode=signup">
+        <a class="signup-btn" href="./html/login-sighup.html?mode=signup">
           Sign Up
         </a>
       </div>
@@ -40,19 +41,28 @@
 
     <!-- slider -->
     <section class="slider">
-      <div class="slides">
-        <img src="" class="slide active" />
-        <img src="" class="slide" />
-        <img src="" class="slide" />
-        <img src="" class="slide" />
+      <div class="hero-copy">
+        <span class="eyebrow"><i class="fa-solid fa-fire"></i> Trending now</span>
+        <h1>Find your next movie night.</h1>
+        <p>Browse popular films, save your favorites, and jump straight into the details.</p>
+        <a href="./html/movies.html" class="hero-btn">
+          Explore movies
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
       </div>
+      <div class="slides">
+        <img src="" class="slide active" alt="Featured movie poster" />
+        <img src="" class="slide" alt="Featured movie poster" />
+        <img src="" class="slide" alt="Featured movie poster" />
+        <img src="" class="slide" alt="Featured movie poster" />
 
-      <!-- dots -->
-      <div class="dots">
-        <span class="dot active" onclick="goToSlide(0)"></span>
-        <span class="dot" onclick="goToSlide(1)"></span>
-        <span class="dot" onclick="goToSlide(2)"></span>
-        <span class="dot" onclick="goToSlide(3)"></span>
+        <!-- dots -->
+        <div class="dots">
+          <span class="dot active" onclick="goToSlide(0)"></span>
+          <span class="dot" onclick="goToSlide(1)"></span>
+          <span class="dot" onclick="goToSlide(2)"></span>
+          <span class="dot" onclick="goToSlide(3)"></span>
+        </div>
       </div>
     </section>
 

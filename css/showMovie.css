@@ -10,6 +10,7 @@
 
 .movie-loading {
   display: grid;
+  align-content: center;
   place-items: center;
   gap: 16px;
   width: min(1120px, calc(100% - 32px));

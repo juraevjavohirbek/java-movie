@@ -72,8 +72,11 @@ const getTrailer = async () => {
   }
 
   trailers.forEach(trailer => {
+    const key = encodeURIComponent(trailer.key);
     const iframe = document.createElement("iframe");
-    iframe.src = `https://www.youtube.com/embed/${trailer.key}`;
+    iframe.title = trailer.name || "Movie trailer";
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    iframe.src = "https://www.youtube.com/embed/" + key;
     iframe.width = "100%";
     iframe.height = "400";
     iframe.allowFullscreen = true;

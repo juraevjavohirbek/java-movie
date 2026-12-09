@@ -77,13 +77,22 @@ const fillTop = async()=>{
   const topContainer = document.querySelector(".top-container");
   topMovies.forEach((movie)=>{
     if(movie.vote_average !== 0){
+    const releaseYear = movie.release_date
+      ? new Date(movie.release_date).getFullYear()
+      : "New";
     const card = document.createElement("div");
     card.classList.add("top-card");
     card.innerHTML = `
     <a href="./html/showMovie.html?id=${movie.id}" class="fav-link">
-      <img src="https://image.tmdb.org/t/p/w500${movie.poster_path}" class="movie-poster" />
-          <h3 class="movie-title">${movie.title}</h3>
-          <p class="movie-rating">Rating: ${movie.vote_average.toFixed(1)}/10</p>
+      <div class="top-poster-wrap">
+        <img src="https://image.tmdb.org/t/p/w500${movie.poster_path}" class="movie-poster" alt="${movie.title}" />
+        <span class="top-rating"><i class="fa-solid fa-star"></i>${movie.vote_average.toFixed(1)}</span>
+        <span class="top-year">${releaseYear}</span>
+      </div>
+      <div class="top-card-info">
+        <h3 class="movie-title">${movie.title}</h3>
+        <span class="top-details">View details <i class="fa-solid fa-arrow-right"></i></span>
+      </div>
     </a>
     `;
     topContainer.appendChild(card);}
@@ -132,53 +141,54 @@ const setupTopMoviesScroll = () => {
   topContainer.addEventListener("touchend", resumeAutoScroll);
 
   let isDragging = false;
-  let hasDragged = false;
+  let didMove = false;
   let startX = 0;
   let startScroll = 0;
 
   topContainer.addEventListener("pointerdown", (event) => {
     isDragging = true;
-    hasDragged = false;
+    didMove = false;
     startX = event.clientX;
     startScroll = topContainer.scrollLeft;
     topContainer.classList.add("dragging");
-    topContainer.setPointerCapture(event.pointerId);
     pauseAutoScroll();
   });
 
   topContainer.addEventListener("pointermove", (event) => {
     if (!isDragging) return;
 
-    if (Math.abs(event.clientX - startX) > 4) {
-      hasDragged = true;
+    if (Math.abs(event.clientX - startX) > 6) {
+      didMove = true;
     }
 
     topContainer.scrollLeft = startScroll - (event.clientX - startX);
   });
 
-  topContainer.addEventListener("pointerup", (event) => {
+  topContainer.addEventListener("pointerup", () => {
     isDragging = false;
-    window.setTimeout(() => {
-      topContainer.classList.remove("dragging");
-      hasDragged = false;
-    }, 0);
-    topContainer.releasePointerCapture(event.pointerId);
+    topContainer.classList.remove("dragging");
     resumeAutoScroll();
   });
 
   topContainer.addEventListener("pointercancel", () => {
     isDragging = false;
-    hasDragged = false;
     topContainer.classList.remove("dragging");
     resumeAutoScroll();
   });
 
   topContainer.addEventListener("click", (event) => {
-    if (!hasDragged) return;
+    const link = event.target.closest(".top-card a");
 
-    event.preventDefault();
-    event.stopPropagation();
-  }, true);
+    if (!link) return;
+
+    if (didMove) {
+      event.preventDefault();
+      didMove = false;
+      return;
+    }
+
+    window.location.href = link.href;
+  });
 };
 
 // menu toggle

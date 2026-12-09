@@ -4,6 +4,58 @@
   margin: 0 auto;
 }
 
+.is-hidden {
+  display: none !important;
+}
+
+.movie-loading {
+  display: grid;
+  place-items: center;
+  gap: 16px;
+  width: min(1120px, calc(100% - 32px));
+  min-height: 360px;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: var(--shadow);
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.loading-circle {
+  width: 58px;
+  height: 58px;
+  border: 5px solid rgba(255, 255, 255, 0.14);
+  border-top-color: #fbbf24;
+  border-radius: 50%;
+  animation: loadingSpin 0.9s linear infinite;
+}
+
+@keyframes loadingSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-error {
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.loading-error i {
+  color: var(--accent);
+  font-size: 34px;
+}
+
+.loading-error a {
+  color: #fbbf24;
+  font-weight: 900;
+  text-decoration: none;
+}
+
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 300px;
@@ -103,6 +155,9 @@
 }
 
 .actors-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   padding: 12px;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -110,6 +165,51 @@
   background: rgba(7, 9, 15, 0.3);
   font-size: 0.95rem;
   line-height: 1.4;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.actors-list li:hover {
+  transform: translateX(4px);
+  border-color: rgba(251, 191, 36, 0.36);
+  background: rgba(251, 191, 36, 0.08);
+}
+
+.actor-photo {
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fbbf24;
+}
+
+.actor-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.actor-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.actor-text strong {
+  color: var(--text);
+  font-size: 0.98rem;
+}
+
+.actor-text span {
+  color: var(--muted);
+  font-size: 0.84rem;
 }
 
 .trailer {
@@ -127,6 +227,16 @@
   aspect-ratio: 16 / 9;
   height: auto;
   border-radius: 16px;
+}
+
+.empty-trailer {
+  grid-column: 1 / -1;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.045);
+  text-align: center;
 }
 
 @media (max-width: 992px) {

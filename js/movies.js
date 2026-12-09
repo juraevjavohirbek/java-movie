@@ -44,18 +44,41 @@ const renderMovies = () => {
   pageMovies.forEach((movie, index) => {
     const div = document.createElement("div");
     div.className = "movie";
+    const releaseYear = movie.release_date
+      ? new Date(movie.release_date).getFullYear()
+      : "Unknown";
+    const releaseDate = movie.release_date || "Unknown";
 
     div.innerHTML = `
     <a href="../html/showMovie.html?id=${movie.id}">
     <h1>${start + index + 1}</h1>
-      <img src="https://image.tmdb.org/t/p/w500${movie.poster_path}">
+      <img src="https://image.tmdb.org/t/p/w500${movie.poster_path}" alt="${movie.title}">
       <div class="movie-info">
-        <h3>${movie.title}</h3>        
-        <p>Release Date: ${movie.release_date}</p>
-        <p>Rating: ${movie.vote_average.toFixed(1)} </p>
-        <p>Popularity: ${movie.popularity} </p>
-      
-        
+        <div class="movie-heading">
+          <span class="movie-year">${releaseYear}</span>
+          <h3>${movie.title}</h3>
+        </div>
+        <div class="movie-meta">
+          <span class="meta-chip">
+            <i class="fa-regular fa-calendar"></i>
+            <span>Release</span>
+            <strong>${releaseDate}</strong>
+          </span>
+          <span class="meta-chip rating-chip">
+            <i class="fa-solid fa-star"></i>
+            <span>Rating</span>
+            <strong>${movie.vote_average.toFixed(1)}</strong>
+          </span>
+          <span class="meta-chip">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Popular</span>
+            <strong>${Math.round(movie.popularity)}</strong>
+          </span>
+        </div>
+        <div class="movie-card-footer">
+          <span class="details-link">View details</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </div>
       </div>
     </a>
       <i class="fa-regular fa-heart heart-icon"></i>
